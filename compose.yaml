@@ -1,0 +1,10 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.runtime
+    container_name: java-customer-api
+    ports:
+      - "9090:8080"
+    env_file:
+      - .env
