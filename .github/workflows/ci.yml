@@ -6,6 +6,10 @@ on:
     branches:
       - feature/testing
 
+permissions:
+  contents: read
+  packages: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -27,3 +31,12 @@ jobs:
 
       - name: Build Docker Image
         run: docker build -t customer-api:latest .
+
+      - name: Login to GitHub Container Registry
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+
+      - name: Push Docker Image
+        run: |
+          IMAGE_NAME=ghcr.io/${{ github.repository_owner }}/customer-api:latest
+          docker tag customer-api:latest $IMAGE_NAME
+          docker push $IMAGE_NAME
