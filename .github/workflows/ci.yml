@@ -29,6 +29,9 @@ jobs:
           chmod +x mvnw
           ./mvnw clean package
 
+      - name: Check JAR
+        run: ls -lah target/
+
       - name: Build Docker Image
         run: docker build -f Dockerfile.runtime -t customer-api:latest .
 
