@@ -1,0 +1,17 @@
+name: Customer API CI
+
+on:
+  push:
+    branches:
+      - feature/testing
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Hello CI
+        run: echo "Hello from GitHub Actions"
