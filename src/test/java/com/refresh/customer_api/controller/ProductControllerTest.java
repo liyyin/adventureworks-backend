@@ -3,6 +3,7 @@ package com.refresh.customer_api.controller;
 import com.refresh.customer_api.dto.ProductResponse;
 import com.refresh.customer_api.exception.ConflictException;
 import com.refresh.customer_api.exception.ResourceNotFoundException;
+import com.refresh.customer_api.security.JwtService;
 import com.refresh.customer_api.service.ProductService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,6 +14,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import java.math.BigDecimal;
 
+import static org.hamcrest.Matchers.endsWith;
 import static org.hamcrest.Matchers.containsString;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -26,6 +28,9 @@ class ProductControllerTest {
 
     @MockitoBean
     ProductService productService; // service palsu
+
+    @MockitoBean
+    JwtService jwtService;
 
     @Test
     void get_produkAda_200() throws Exception {
